@@ -9,16 +9,20 @@ tag-template: 'v$RESOLVED_VERSION'
 categories:
   - title: '**ADDED:**'
     labels:
+      - 'Release notes: Feature'
       - 'Type: Feature'
   - title: '**IMPROVED:**'
     labels:
+      - 'Release notes: Enhancement'
       - 'Type: Enhancements'
       - 'Type: Optimization'
   - title: '**CHANGED:**'
     labels:
+      - 'Release notes: Refactor'
       - 'Type: Cleanup'
   - title: '**FIXED:**'
     labels:
+      - 'Release notes: Bug fix'
       - 'Type: Bug'
   - title: '**TRANSLATIONS:**'
     labels:
@@ -26,15 +30,18 @@ categories:
 
 exclude-labels:
   - 'Release Notes: Ignore'
-  - 'Ignore Changelog' # the label's old name, kept until every use is renamed
 
 change-template: '- $TITLE (#$NUMBER)'
 version-resolver:
   minor:
     labels:
+      - 'Release notes: Feature'
       - 'Type: Feature'
   patch:
     labels:
+      - 'Release notes: Enhancement'
+      - 'Release notes: Bug fix'
+      - 'Release notes: Refactor'
       - 'Type: Enhancements'
       - 'Type: Optimization'
       - 'Type: Bug'
