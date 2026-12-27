@@ -25,7 +25,8 @@ categories:
       - 'Type: Translation'
 
 exclude-labels:
-  - 'Ignore Changelog'
+  - 'Release Notes: Ignore'
+  - 'Ignore Changelog' # the label's old name, kept until every use is renamed
 
 change-template: '- $TITLE (#$NUMBER)'
 version-resolver:

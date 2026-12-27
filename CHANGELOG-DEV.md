@@ -1,16 +1,15 @@
 # Development branch changelog
 
-Entries are written in batches, in a changelog PR of their own, after a set of
-PRs has merged or before a stable release - never inside feature PRs. The
-devbuild branch stacks every PR labeled `Ready for Testing` on top of `main`,
-and two PRs that both add a block at the top of this file cannot be stacked:
-the second one is skipped from the build. Dev build Workshop notes come from
-the labeled PR list (`tools/push_dev.py --note-from-prs`), not from this file.
+Nobody edits this file by hand on `main`. Each PR that changes anything under
+`addons/` adds a small fragment file, `changelog/<pr-number>-<slug>.md` (see
+`changelog/README.md`), and the release PR folds the pending fragments in here
+with `python tools/changelog.py assemble --version X.Y.Z --delete`. Until then
+the pending entries are listed in the devbuild branch's `DEVBUILD.md` and in
+Dev build Workshop notes (`tools/push_dev.py --note-from-fragments`). The H-60
+and H-1 repos work the same way.
 
 Write entries in player language - what changed for the player, not how - and
-end each one with its PR number, like the H-60's changelog. A push that uses
-`--note-from-changelog` renders the top block as its Workshop note; keep that
-block titled **Unreleased** until the push stamps it with the version shipped.
+end each one with its PR number.
 
 **0.3.3.2**
 

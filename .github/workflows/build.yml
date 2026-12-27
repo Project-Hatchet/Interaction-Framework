@@ -16,6 +16,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/devbuild' }}
 
 jobs:
+  # A PR that changes addons/ must add a changelog fragment (changelog/README.md),
+  # unless it is labeled "Release Notes: Ignore". The changed paths come from the
+  # API (fetch-depth 1 has no merge base; fork PRs read fine with the default token).
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+    - name: Checkout the source code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 1
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Changelog fragments are well-formed
+      run: python tools/changelog.py lint
+    - name: Changelog fragment
+      if: github.event_name == 'pull_request'
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+        # quoted: the label's ": " otherwise starts a YAML mapping and the whole workflow fails to load
+        ALLOW: "${{ contains(github.event.pull_request.labels.*.name, 'Release Notes: Ignore') && '--allow' || '' }}"
+      run: gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | python tools/changelog.py check --changed-files - $ALLOW
   build:
     runs-on: ubuntu-latest
     steps:
@@ -23,6 +48,15 @@ jobs:
       uses: actions/checkout@v4
     - name: Setup HEMTT
       uses: arma-actions/hemtt@v1
+      with:
+        # Pinned, like the H-60: a new HEMTT release can add lints or change the
+        # build, and an unpinned "latest" then fails every PR on the day it ships.
+        # Raise this in its own PR together with whatever the new version asks for.
+        version: 'v1.25.0'
+      env:
+        # the action downloads HEMTT through the GitHub API; authenticated
+        # requests avoid the shared unauthenticated rate limit
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     - name: Run HEMTT build
       run: hemtt build
     - name: Rename build folder
