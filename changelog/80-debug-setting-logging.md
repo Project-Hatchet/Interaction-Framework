@@ -1,0 +1,1 @@
+- Changed: button, switch and knob activity is only written to the game log while "Enable debug messages" is on, and dragging a knob no longer writes a line every frame (#80)

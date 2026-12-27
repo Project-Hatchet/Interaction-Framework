@@ -1,0 +1,1 @@
+- Fixed: with "Mouse Cursor (Hold)" bound to a mouse button, releasing the button now hides the cursor (#84)

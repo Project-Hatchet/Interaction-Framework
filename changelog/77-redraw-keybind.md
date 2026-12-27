@@ -1,0 +1,1 @@
+- Changed: "Redraw Interactions" is now a keybind under Controls > Hatchet Interaction Framework (unbound by default) instead of a scroll-wheel action (#77)

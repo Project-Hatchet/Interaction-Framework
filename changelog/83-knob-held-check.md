@@ -1,0 +1,1 @@
+- Fixed: the check that stops two knobs moving at once now compares the right names, so it works for every knob and not only those named after their animation (#83)

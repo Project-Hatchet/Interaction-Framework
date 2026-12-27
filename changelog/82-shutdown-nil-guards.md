@@ -1,0 +1,1 @@
+- Fixed: hidden script errors when dying in a framework vehicle or when it is destroyed (#82)
