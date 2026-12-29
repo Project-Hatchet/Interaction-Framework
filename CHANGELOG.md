@@ -1,3 +1,14 @@
+## 0.3.5
+ - Added: `animSpeedCode`, an optional lever setting for mod makers that decides the speed of each move as it starts; levers without it move at `animSpeed` as before
+ - Changed: "Redraw Interactions" is now a keybind under Controls > Hatchet Interaction Framework (unbound by default) instead of a scroll-wheel action
+ - Changed: button, switch and knob activity is only written to the game log while "Enable debug messages" is on
+ - Fixed: with "Mouse Cursor (Hold)" bound to a mouse button, releasing the button now hides the cursor
+ - Fixed: setting the cursor colour's alpha to 0 in Addon Options now hides the cursor dot
+ - Fixed: hidden script errors when dying in a framework vehicle or when it is destroyed
+ - Fixed: the check that stops two knobs moving at once now works for every knob
+ - Fixed: door-type animations now report their real position to scripts
+ - Fixed: the coordinate finder tool no longer errors when a sight line is added above the horizon
+
 ## 0.3.4
  - Fixed: knobs now respond to their keybinds on the first use in a session
  - Fixed: the "Enable debug messages" option in Addon Options now works

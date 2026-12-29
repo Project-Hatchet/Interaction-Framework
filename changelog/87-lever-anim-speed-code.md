@@ -1,1 +1,0 @@
-- Added: `animSpeedCode`, an optional lever setting that decides the speed of each move as it starts; it receives [vehicle, animation, target label, target state, current phase] and returns the speed (0 snaps). Levers without it move at `animSpeed` as before (#87)
