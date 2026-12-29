@@ -1,1 +1,0 @@
-- Fixed: the coordinate finder tool no longer errors when a sight line is added above the horizon; add sight lines with the new `hct_util_fnc_addModelSpacePoint` (#86)

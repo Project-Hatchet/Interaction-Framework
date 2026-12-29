@@ -1,1 +1,0 @@
-- Fixed: setting the cursor colour's alpha to 0 in Addon Options now hides the cursor dot (#85)

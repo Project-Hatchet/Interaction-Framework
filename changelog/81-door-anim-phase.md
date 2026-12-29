@@ -1,1 +1,0 @@
-- Fixed: door-type animations now report their real position to scripts that ask the framework for it (#81)
